@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#fcf8fa",
+                    "outline": "#76777d",
+                    "inverse-surface": "#303032",
+                    "on-background": "#1b1b1d",
+                    "tertiary-container": "#271901",
+                    "primary-fixed": "#dae2fd",
+                    "on-primary-fixed": "#131b2e",
+                    "on-primary": "#ffffff",
+                    "on-surface": "#1b1b1d",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#00201d",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#000000",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-secondary-container": "#006f66",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#bec6e0",
+                    "secondary-container": "#86f2e4",
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e4e2e4",
+                    "secondary": "#006a61",
+                    "on-secondary-fixed-variant": "#005049",
+                    "on-primary-container": "#7c839b",
+                    "on-tertiary-fixed": "#271901",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#dcd9db",
+                    "secondary-fixed": "#89f5e7",
+                    "primary-fixed-dim": "#bec6e0",
+                    "primary": "#000000",
+                    "on-surface-variant": "#45464d",
+                    "outline-variant": "#c6c6cd",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "primary-container": "#131b2e",
+                    "tertiary-fixed": "#fcdeb5",
+                    "surface-bright": "#fcf8fa",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-secondary": "#ffffff",
+                    "surface": "#fcf8fa",
+                    "secondary-fixed-dim": "#6bd8cb",
+                    "surface-container-highest": "#e4e2e4",
+                    "surface-container-low": "#f6f3f5",
+                    "surface-container-high": "#eae7e9",
+                    "surface-tint": "#565e74",
+                    "surface-container": "#f0edef",
+                    "on-tertiary-container": "#98805d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "container-padding": "24px",
+                    "base": "4px",
+                    "gutter": "16px",
+                    "stack-lg": "24px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+              "public-sans": ['Public Sans', 'sans-serif']
+            },
+            "fontSize": {
+                    "h3": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "h2": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "h1": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar (Authority: Shared Components JSON) -->
+<aside class="fixed left-0 top-0 h-screen w-64 z-50 bg-[#0F172A] border-r border-slate-800 shadow-xl flex flex-col h-full py-6">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 bg-teal-600 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<h1 class="text-2xl font-bold text-white tracking-widest leading-none">PDL145</h1>
+<p class="text-xs text-slate-400 font-public-sans tracking-tight">Territoires Manager</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Tableau de bord is active for the Dashboard page -->
+<a class="flex items-center gap-3 px-6 py-3 bg-teal-600/10 text-teal-400 border-r-4 border-teal-400 font-semibold transition-transform scale-100 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-public-sans text-sm tracking-tight">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all scale-100 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-public-sans text-sm tracking-tight">Territoires</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all scale-100 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-public-sans text-sm tracking-tight">Projets</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all scale-100 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-public-sans text-sm tracking-tight">Rapports</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all scale-100 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-public-sans text-sm tracking-tight">Cartographie</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all scale-100 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-public-sans text-sm tracking-tight">Utilisateurs</span>
+</a>
+</nav>
+<div class="px-6 mt-6 mb-8">
+<button class="w-full py-3 px-4 bg-teal-600 text-white rounded-lg font-label-md flex items-center justify-center gap-2 hover:bg-teal-500 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                Nouveau Projet
+            </button>
+</div>
+<div class="mt-auto border-t border-slate-800 pt-4">
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-public-sans text-sm tracking-tight">Paramètres</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-public-sans text-sm tracking-tight">Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar (Authority: Shared Components JSON) -->
+<header class="fixed top-0 right-0 h-16 bg-white border-b border-slate-200 shadow-sm flex justify-between items-center px-6 z-40 w-[calc(100%-16rem)]">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-teal-600 focus:border-transparent outline-none transition-all" placeholder="Rechercher un territoire, un projet..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden lg:block">
+<p class="font-label-md text-slate-900 leading-none">Jean Dupont</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-wider mt-1">Administrateur Senior</p>
+</div>
+<img alt="Profil de l'administrateur" class="h-10 w-10 rounded-full object-cover border-2 border-white shadow-sm" data-alt="A professional headshot of a middle-aged French administrator with a friendly expression. He is wearing a sharp navy blue suit and a clean white shirt, suggesting a corporate yet approachable institutional role. The background is a soft-focus office environment with warm morning light filtering through a window, creating a high-contrast and professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx4TEL47ko_9t1s9a-yR3hyZCAdyaiP7URfnH8vhDI09P7uv1UmmUR-nQ2Ek9YOl61fDyuAgANOfAF4lZGPh1BzhGh6UYazPpfLA-VTs0Ko0_tlCCdbbuDHgn20-fzCcGVxkFRcTxxPc8K3QUYtEeNshSQImceUiRLd7QKdKBnH3ZUesVYoEUu2EaT5b4NkYdFBiACddyAY-kjVr32ny0SmAbTDqBdYLbxEfVc6cNdE6K7vNbwSbwIyW2N1Y3svvHLmEyPWvazy0gn"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 p-8">
+<div class="max-w-7xl mx-auto space-y-stack-lg">
+<!-- Welcome Section -->
+<div class="flex items-end justify-between">
+<div>
+<h2 class="font-h1 text-primary">Bienvenue, Jean Dupont</h2>
+<p class="font-body-lg text-on-surface-variant mt-2">Voici le résumé de l'activité du programme PDL145 pour votre région.</p>
+</div>
+<div class="flex gap-stack-md">
+<button class="px-4 py-2 border border-slate-200 bg-white text-slate-700 font-label-md rounded-lg flex items-center gap-2 hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="file_download">file_download</span>
+                        Exporter les données
+                    </button>
+<button class="px-4 py-2 bg-primary text-on-primary font-label-md rounded-lg flex items-center gap-2 shadow-sm hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+                        Rapport mensuel
+                    </button>
+</div>
+</div>
+<!-- Bento Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Total Administrators -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-teal-50 text-teal-600 rounded-lg">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+</div>
+<span class="text-secondary text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-xs mr-1" data-icon="trending_up">trending_up</span>
+                            +12%
+                        </span>
+</div>
+<div class="mt-6">
+<p class="font-label-sm text-outline uppercase tracking-wider">Administrateurs Totaux</p>
+<h3 class="font-h2 text-primary mt-1">1,284</h3>
+</div>
+</div>
+<!-- User Role -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-secondary-container text-on-secondary-container rounded-lg">
+<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
+</div>
+<span class="text-slate-400 text-sm font-medium">Global</span>
+</div>
+<div class="mt-6">
+<p class="font-label-sm text-outline uppercase tracking-wider">Rôle Utilisateur Actif</p>
+<h3 class="font-h2 text-primary mt-1">Superviseur</h3>
+</div>
+</div>
+<!-- Actions Registered -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-primary-container text-white rounded-lg">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+</div>
+<span class="text-error text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-xs mr-1" data-icon="trending_down">trending_down</span>
+                            -2%
+                        </span>
+</div>
+<div class="mt-6">
+<p class="font-label-sm text-outline uppercase tracking-wider">Actions Enregistrées</p>
+<h3 class="font-h2 text-primary mt-1">14,902</h3>
+</div>
+</div>
+</div>
+<!-- Lower Section: Tables & Progress -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Table Section (2/3 width) -->
+<div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+<div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+<h4 class="font-label-md text-primary">Logs d'activité récents</h4>
+<button class="text-teal-600 font-label-sm hover:underline">Voir tout</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50">
+<tr>
+<th class="px-6 py-3 font-label-sm text-outline uppercase tracking-wider">Action</th>
+<th class="px-6 py-3 font-label-sm text-outline uppercase tracking-wider">Utilisateur</th>
+<th class="px-6 py-3 font-label-sm text-outline uppercase tracking-wider">Territoire</th>
+<th class="px-6 py-3 font-label-sm text-outline uppercase tracking-wider">Date</th>
+<th class="px-6 py-3 font-label-sm text-outline uppercase tracking-wider">Statut</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-body-sm text-primary">Mise à jour projet</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">M. Lefebvre</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">Kinshasa-Est</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">Aujourd'hui, 10:45</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-full uppercase">Succès</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-body-sm text-primary">Création de territoire</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">A. Kalonji</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">Lubumbashi</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">Aujourd'hui, 09:12</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-full uppercase">Succès</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-body-sm text-primary">Erreur d'authentification</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">Inconnu</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">N/A</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">Hier, 22:30</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-error-container text-on-error-container text-[10px] font-bold rounded-full uppercase">Erreur</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-body-sm text-primary">Suppression de rapport</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">S. Mwamba</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">Goma Central</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">Hier, 16:15</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold rounded-full uppercase">Avertissement</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-body-sm text-primary">Nouveau déploiement</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">System Root</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">Territoires Nord</td>
+<td class="px-6 py-4 font-body-sm text-on-surface-variant">Hier, 14:00</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-full uppercase">Succès</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Statistics Progress Section (1/3 width) -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 flex flex-col">
+<div class="mb-6">
+<h4 class="font-label-md text-primary">Statistiques du mois</h4>
+<p class="font-body-sm text-outline">Objectifs de déploiement territoriale</p>
+</div>
+<div class="space-y-6">
+<!-- Progress Item 1 -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-body-sm text-primary">Infrastructures de base</span>
+<span class="font-label-sm text-teal-600">75%</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-teal-600 h-full rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+<!-- Progress Item 2 -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-body-sm text-primary">Éducation &amp; Santé</span>
+<span class="font-label-sm text-teal-600">42%</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-teal-600 h-full rounded-full" style="width: 42%;"></div>
+</div>
+</div>
+<!-- Progress Item 3 -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-body-sm text-primary">Énergie &amp; Eau</span>
+<span class="font-label-sm text-teal-600">91%</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-teal-600 h-full rounded-full" style="width: 91%;"></div>
+</div>
+</div>
+<!-- Progress Item 4 -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-body-sm text-primary">Routes de desserte</span>
+<span class="font-label-sm text-teal-600">28%</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-teal-600 h-full rounded-full" style="width: 28%;"></div>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-slate-100">
+<div class="bg-slate-50 p-4 rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-teal-600" data-icon="info" style="font-variation-settings: 'FILL' 1;">info</span>
+<p class="text-[12px] text-on-surface-variant leading-tight">
+                                    La performance globale a augmenté de <strong>4.2 points</strong> par rapport au trimestre dernier.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Dashboard Map Preview (Visual Anchor) -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden h-64 relative">
+<div class="absolute inset-0 bg-slate-200">
+<img class="w-full h-full object-cover opacity-80" data-alt="A stylized, clean topographical map overlay of a territorial region. The map uses a sophisticated color palette of deep navy blues, teal highlights, and slate grays, representing different administrative zones. Subtle glowing nodes indicate active project sites across the landscape. The lighting is digital and modern, resembling a high-tech command center interface during a night shift." data-location="Democratic Republic of the Congo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8oIDNTsM7ICcz5zJmNyxoLk586eDqx1PTR5bqdeDNTK9W1tpLg3DT1-sObLQYXm7RdIHWAiJoq1cLEbnGO6QolokxCfgxzpLHtyj3CliIE5SiJZ8d8jqbJMn3vRKj-YFL4Igxpge9kvBDeUTc18KknuCr5E0fHretKw325r864GdeQvnt2qeJAF95Bjb0CkVts0kVUAky8M5hZzYGr98TcWoMxtbx7hPxlTaLabYyXNLU-ZQtgzGd_qBv2nFH2-MYGov5WF9Kpn5d"/>
+</div>
+<div class="absolute top-6 left-6 bg-white/90 backdrop-blur-md p-4 rounded-lg shadow-lg border border-slate-200 max-w-xs">
+<h5 class="font-label-md text-primary">Couverture Territoriale</h5>
+<p class="text-xs text-on-surface-variant mt-1">Aperçu en temps réel des déploiements actifs sur 145 territoires.</p>
+<div class="mt-4 flex gap-2">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 bg-teal-600 rounded-full"></span>
+<span class="text-[10px] font-bold text-slate-700 uppercase">Actif</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 bg-slate-300 rounded-full"></span>
+<span class="text-[10px] font-bold text-slate-700 uppercase">En attente</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-6 right-6">
+<button class="bg-teal-600 text-white px-6 py-2 rounded-full font-label-sm shadow-xl hover:scale-105 transition-transform flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="map">map</span>
+                        Ouvrir la carte interactive
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>
