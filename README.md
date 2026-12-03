@@ -59,7 +59,7 @@ L'application frontend s'ouvrira sur `http://localhost:5173`
 ## 📚 Structure du projet
 
 ```
-pdl145t-manager-v02/
+manager/
 ├── backend/
 │   ├── server.js          # Serveur Express principal
 │   ├── auditLog.js        # Module de journal d'audit
