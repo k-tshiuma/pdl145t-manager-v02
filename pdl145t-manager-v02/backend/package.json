@@ -1,5 +1,5 @@
 {
-  "name": "pdl145t-manager-v02-backend",
+  "name": "manager-backend",
   "version": "2.0.0",
   "description": "Backend for PDL145T Territoires - French Admin Management System",
   "main": "server.js",
